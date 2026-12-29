@@ -1,7 +1,7 @@
 /* Styles for the ClothingFrame component (ClothingFrame.tsx) */
 
 /* Frame sizes */
-.tops-frame, .outerwear-frame, .bottoms-frame, .shoes-frame {
+.tops-frame, .outerwear-frame, .bottoms-frame, .shoes-frame, .bags-frame {
     display: flex;
     justify-content: center; /* Centers horizontally */
     align-items: center; /* Centers vertically */
@@ -15,14 +15,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover; /* Ensures the image covers the area without distorting */
-}
-
-/* Mobile styles */
-@media (max-width: 768px) {
-    .tops-frame, .outerwear-frame, .bottoms-frame, .shoes-frame {
-        height: 30vw;
-        width: 30vw;
-    }
 }
 
 /* Prev/next: invisible click zones over the left and right sides of the image,
@@ -76,18 +68,10 @@
     opacity: 0.3;
 }
 
-/* outerwear is taller than wide, the accessories are smaller than the main pieces */
+/* outerwear is taller than wide */
 .outerwear-frame {
     width: 20vh; /* same width as the top, bottom and shoes */
     height: 34vh;
-}
-
-.bags-frame {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 16vh;
-    height: 16vh;
 }
 
 /* empty slot shown when there is no clothing image */
@@ -102,4 +86,19 @@
     background: #fbeef5;
     color: #88245c;
     font-size: 12px;
+}
+
+/* Mobile: size frames by screen width, not height. The desktop vh sizes are far too wide on a tall phone,
+   so outerwear + top + bag overflowed the window (and the overflow on the left could not be scrolled to).
+   Declared last so it beats the desktop outerwear/bag sizes above. */
+@media (max-width: 768px) {
+    .tops-frame, .bottoms-frame, .shoes-frame, .bags-frame {
+        width: 28vw;
+        height: 28vw;
+    }
+
+    .outerwear-frame {
+        width: 28vw;
+        height: 48vw;
+    }
 }

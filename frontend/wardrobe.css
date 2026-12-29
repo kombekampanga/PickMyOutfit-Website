@@ -62,7 +62,9 @@
         top: 15px !important;
         left: 0 !important;
         width: 100vw !important;
-        height: auto !important;
+        /* a bit taller than the content; dvh = height actually visible on a phone. max-height below caps it on short screens */
+        height: max(72vh, 560px) !important;
+        height: max(72dvh, 560px) !important;
         max-height: calc(100vh - 60px) !important;
         touch-action: auto !important;
         overflow-y: auto !important;
@@ -82,12 +84,24 @@
         width: 100% !important;
     }
 
+    /* outfit area takes the spare height but never shrinks below its content, so when the filter lists open
+       the whole window scrolls instead of squashing the outfit; the buttons keep their own height at the bottom */
+    .wardrobe-window > div:first-child {
+        flex: 1 0 auto !important;
+        height: auto !important;
+    }
+
+    .wardrobe-window > div:last-child {
+        flex: 0 0 auto !important;
+        height: auto !important;
+    }
+
     .options-section {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 10px;
         padding: 10px;
-        padding-bottom: 60px;
+        padding-bottom: 10px;
         justify-content: center;
     }
 }
