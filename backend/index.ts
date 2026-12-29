@@ -5,8 +5,11 @@ import fs from "fs";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-// When compiled, __dirname is "backend/dist/", so we go up one level to reach "backend/uploads/"
-const UPLOADS_DIR = path.join(__dirname, "..", "uploads");
+// When running with ts-node, __dirname is the backend folder so uploads is at "./uploads"
+// When compiled to dist/, __dirname is "backend/dist/" so uploads is at "../uploads"
+const UPLOADS_DIR = fs.existsSync(path.join(__dirname, "uploads"))
+  ? path.join(__dirname, "uploads")
+  : path.join(__dirname, "..", "uploads");
 
 app.use(cors());
 app.use(express.json());
