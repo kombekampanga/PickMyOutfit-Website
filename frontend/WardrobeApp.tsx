@@ -1,5 +1,5 @@
 import React from 'react';
-import { Frame, List, Modal, TitleBar, Button,} from '@react95/core';
+import { Frame, List, Modal, TitleBar, Button, RadioButton, Fieldset } from '@react95/core';
 import { Star } from "@react95/icons";
 import './wardrobe.css'; 
 import { useEffect, useRef, useState } from 'react';
@@ -54,11 +54,15 @@ export default function WardropeApp(props: WardrobeProps) {
     const [currentShoes, setCurrentShoes] = useState<string[]>([]);
     const [currentOuterwear, setCurrentOuterwear] = useState<string[]>([]);
     const [currentBags, setCurrentBags] = useState<string[]>([]);
+    const [currentDresses, setCurrentDresses] = useState<string[]>([]);
     const [currentTopIndex, setCurrentTopIndex] = useState<number>(0);
     const [currentBottomIndex, setCurrentBottomIndex] = useState<number>(0);
     const [currentShoeIndex, setCurrentShoeIndex] = useState<number>(0);
     const [currentOuterwearIndex, setCurrentOuterwearIndex] = useState<number>(0);
     const [currentBagIndex, setCurrentBagIndex] = useState<number>(0);
+    const [currentDressIndex, setCurrentDressIndex] = useState<number>(0);
+    // Separates = top + bottom, Dress = one tall frame in their place. The top and bottom you had are kept while you are in Dress mode.
+    const [outfitMode, setOutfitMode] = useState<'separates' | 'dress'>('separates');
     const [disableTopNextButton, setDisableTopNextButton] = useState<boolean>(true);
     const [disableTopPrevButton, setDisableTopPrevButton] = useState<boolean>(true);
     const [disableBottomNextButton, setDisableBottomNextButton] = useState<boolean>(true);
@@ -69,6 +73,8 @@ export default function WardropeApp(props: WardrobeProps) {
     const [disableOuterwearPrevButton, setDisableOuterwearPrevButton] = useState<boolean>(true);
     const [disableBagNextButton, setDisableBagNextButton] = useState<boolean>(true);
     const [disableBagPrevButton, setDisableBagPrevButton] = useState<boolean>(true);
+    const [disableDressNextButton, setDisableDressNextButton] = useState<boolean>(true);
+    const [disableDressPrevButton, setDisableDressPrevButton] = useState<boolean>(true);
     const [weatherDropdownOpen, setWeatherDropdownOpen] = useState(false);
     const [selectedWeatherFilters, setSelectedWeatherFilters] = useState<string[]>(["Show All"]);
     const [occasionDropdownOpen, setOccasionDropdownOpen] = useState(false);
@@ -78,6 +84,7 @@ export default function WardropeApp(props: WardrobeProps) {
     const [isShoeLocked, setIsShoeLocked] = useState<boolean>(false);
     const [isOuterwearLocked, setIsOuterwearLocked] = useState<boolean>(false);
     const [isBagLocked, setIsBagLocked] = useState<boolean>(false);
+    const [isDressLocked, setIsDressLocked] = useState<boolean>(false);
     const weatherFilterOptions = ["Show All", "Hot", "Warm", "Cold", "Windy", "Rainy"];
     const occasionFilterOptions = ["Show All", "Work", "Dinner", "Party", "Active", "Everyday", "Family"];
 
@@ -96,12 +103,15 @@ export default function WardropeApp(props: WardrobeProps) {
           const allShoes = allClothes.filter(item => item.toLowerCase().includes("shoe"))
           const allOuterwear = allClothes.filter(item => item.toLowerCase().includes("outerwear"))
           const allBags = allClothes.filter(item => item.toLowerCase().includes("bag"))
+          const allDresses = allClothes.filter(item => item.toLowerCase().includes("dress"))
           setCurrentBottoms(allBottoms);
           setCurrentTops(allTops);
           setCurrentShoes(allShoes);
           setCurrentOuterwear(allOuterwear);
           setCurrentBags(allBags);
+          setCurrentDresses(allDresses);
           setCurrentBagIndex(0);
+          setCurrentDressIndex(0);
           setCurrentTopIndex(0)
           setCurrentBottomIndex(0);
           setCurrentShoeIndex(0);
@@ -122,6 +132,9 @@ export default function WardropeApp(props: WardrobeProps) {
           if (allBags.length > 1){
             setDisableBagNextButton(false);
           };
+          if (allDresses.length > 1){
+            setDisableDressNextButton(false);
+          };
 
         }
         catch(error) {
@@ -139,8 +152,13 @@ export default function WardropeApp(props: WardrobeProps) {
       updateNextandPrevButtons('shoe', currentShoeIndex);
       updateNextandPrevButtons('outerwear', currentOuterwearIndex);
       updateNextandPrevButtons('bag', currentBagIndex);
+      updateNextandPrevButtons('dress', currentDressIndex);
 
     }, [currentTops,
+      currentDresses,
+      currentDressIndex,
+      disableDressPrevButton,
+      disableDressNextButton,
       currentBags,
       currentBagIndex,
       disableBagPrevButton,
@@ -195,6 +213,12 @@ export default function WardropeApp(props: WardrobeProps) {
           updateNextandPrevButtons('bag', updatedBagIndex);
           break;
 
+        case "dress":
+          const updatedDressIndex = currentDressIndex + 1;
+          setCurrentDressIndex(updatedDressIndex)
+          updateNextandPrevButtons('dress', updatedDressIndex);
+          break;
+
         default:
           break;
       }
@@ -232,6 +256,12 @@ export default function WardropeApp(props: WardrobeProps) {
           updateNextandPrevButtons('bag', updatedBagIndex);
           break;
 
+        case "dress":
+          const updatedDressIndex = currentDressIndex - 1;
+          setCurrentDressIndex(updatedDressIndex)
+          updateNextandPrevButtons('dress', updatedDressIndex);
+          break;
+
         default:
           break;
       }
@@ -240,6 +270,13 @@ export default function WardropeApp(props: WardrobeProps) {
     const updateNextandPrevButtons = (clothingType: string, currentIndex: number) => {
       switch (clothingType) {
         case "top":
+          // the list can be empty (e.g. when filtered), so disable both buttons when there is nothing to scroll through
+          if (currentTops.length <= 1){
+            setDisableTopNextButton(true);
+            setDisableTopPrevButton(true);
+            break;
+          }
+
           // if this is now the last image, disable the next button
           if (currentIndex == (currentTops.length - 1)){
             setDisableTopNextButton(true);
@@ -262,6 +299,13 @@ export default function WardropeApp(props: WardrobeProps) {
           break;
 
         case "bottom":
+          // the list can be empty (e.g. when filtered), so disable both buttons when there is nothing to scroll through
+          if (currentBottoms.length <= 1){
+            setDisableBottomNextButton(true);
+            setDisableBottomPrevButton(true);
+            break;
+          }
+
           // if this is now the last image, disable the next button
           if (currentIndex == (currentBottoms.length - 1)){
             setDisableBottomNextButton(true);
@@ -284,6 +328,13 @@ export default function WardropeApp(props: WardrobeProps) {
           break;
 
         case "shoe":
+          // the list can be empty (e.g. when filtered), so disable both buttons when there is nothing to scroll through
+          if (currentShoes.length <= 1){
+            setDisableShoeNextButton(true);
+            setDisableShoePrevButton(true);
+            break;
+          }
+
           // if this is now the last image, disable the next button
           if (currentIndex == (currentShoes.length - 1)){
             setDisableShoeNextButton(true);
@@ -359,17 +410,60 @@ export default function WardropeApp(props: WardrobeProps) {
           }
           break;
 
+        case "dress":
+          // dresses can be empty (no pictures yet, or filtered out), so disable both buttons when there is nothing to scroll through
+          if (currentDresses.length <= 1){
+            setDisableDressNextButton(true);
+            setDisableDressPrevButton(true);
+            break;
+          }
+
+          if (currentIndex == (currentDresses.length - 1)){
+            setDisableDressNextButton(true);
+          }
+
+          if (currentIndex > 0){
+            setDisableDressPrevButton(false);
+          }
+
+          if (currentIndex == 0){
+            setDisableDressPrevButton(true);
+          }
+
+          if (currentIndex < (currentDresses.length - 1)){
+            setDisableDressNextButton(false);
+          }
+          break;
+
         default:
           break;
       }
     }
 
     const getRandomOutfit = () => {
-      if (!isTopLocked){
-        getRandomTop();
+      // pick the mode first: about 70% separates and 30% dress. Dress is only picked when there are dresses to show.
+      // A locked dress keeps Dress mode, and a locked top or bottom keeps Separates mode.
+      let pickDress: boolean;
+      if (outfitMode === 'dress' && isDressLocked){
+        pickDress = true;
+      } else if (outfitMode === 'separates' && (isTopLocked || isBottomLocked)){
+        pickDress = false;
+      } else {
+        pickDress = currentDresses.length > 0 && Math.random() < 0.3;
       }
-      if (!isBottomLocked){
-        getRandomBottom();
+      setOutfitMode(pickDress ? 'dress' : 'separates');
+
+      if (pickDress){
+        if (!isDressLocked){
+          getRandomDress();
+        }
+      } else {
+        if (!isTopLocked){
+          getRandomTop();
+        }
+        if (!isBottomLocked){
+          getRandomBottom();
+        }
       }
       if (!isShoeLocked){
         getRandomShoe();
@@ -406,6 +500,12 @@ export default function WardropeApp(props: WardrobeProps) {
       updateNextandPrevButtons('outerwear', randomOuterwearIndex);
     }
 
+    const getRandomDress = () => {
+      const randomDressIndex = Math.floor(Math.random() * currentDresses.length);
+      setCurrentDressIndex(randomDressIndex);
+      updateNextandPrevButtons('dress', randomDressIndex);
+    }
+
     const getRandomBag = () => {
       const randomBagIndex = Math.floor(Math.random() * currentBags.length);
       setCurrentBagIndex(randomBagIndex);
@@ -440,6 +540,10 @@ export default function WardropeApp(props: WardrobeProps) {
       setIsBagLocked(!isBagLocked);
     }
 
+    const toggleDressLock = () => {
+      setIsDressLocked(!isDressLocked);
+    }
+
     const handleWeatherSelectionChange = (newSelection: string[]) => {
       setSelectedWeatherFilters(newSelection);
       filterWardrobe('weather', newSelection);
@@ -455,6 +559,7 @@ export default function WardropeApp(props: WardrobeProps) {
       setIsBottomLocked(false);
       setIsShoeLocked(false);
       setIsOuterwearLocked(false);
+      setIsDressLocked(false);
 
       let combinedFilters = [""];
       switch (category) {
@@ -488,11 +593,13 @@ export default function WardropeApp(props: WardrobeProps) {
       setCurrentBottoms(filteredWardrobe.filter(item => item.toLowerCase().includes("bottom")));
       setCurrentShoes(filteredWardrobe.filter(item => item.toLowerCase().includes("shoe")));
       setCurrentOuterwear(filteredWardrobe.filter(item => item.toLowerCase().includes("outerwear")));
+      setCurrentDresses(filteredWardrobe.filter(item => item.toLowerCase().includes("dress")));
       // bags don't have filters, so just show all bags when filtering
       setCurrentBottomIndex(0);
       setCurrentTopIndex(0);
       setCurrentShoeIndex(0);
       setCurrentOuterwearIndex(0);
+      setCurrentDressIndex(0);
     }
 
     const showEntireWardrobe = () => {
@@ -504,10 +611,12 @@ export default function WardropeApp(props: WardrobeProps) {
       setCurrentShoes(completeWardrobe.filter(item => item.toLowerCase().includes("shoe")));
       setCurrentOuterwear(completeWardrobe.filter(item => item.toLowerCase().includes("outerwear")));
       setCurrentBags(completeWardrobe.filter(item => item.toLowerCase().includes("bag")));
+      setCurrentDresses(completeWardrobe.filter(item => item.toLowerCase().includes("dress")));
       setCurrentBottomIndex(0);
       setCurrentTopIndex(0);
       setCurrentShoeIndex(0);
       setCurrentOuterwearIndex(0);
+      setCurrentDressIndex(0);
     }
 
     function saveClothingFilters(oldFileName: string, newFileName: string): void {
@@ -559,7 +668,7 @@ export default function WardropeApp(props: WardrobeProps) {
         <Modal
         key={isMobile ? 'mobile' : 'desktop'} // remount when switching so the drag position and drag on/off reset
         width={isMobile ? "100vw" : "800px"}
-        height={isMobile ? "auto" : windowSmall ? "470px" : "620px"}
+        height={isMobile ? "auto" : windowSmall ? "470px" : "640px"}
         icon={<Star variant="16x16_4" />}
         title="Kombe's Wardrobe"
         dragOptions={{
@@ -626,12 +735,21 @@ export default function WardropeApp(props: WardrobeProps) {
             padding="$4"
           >
             <Frame h="100%" bgColor="white" boxShadow="$in" overflow="auto" className='outfit-frame'>
-              <div className='outfit-grid'>
+              <div className={`outfit-grid ${outfitMode === 'dress' ? 'mode-dress' : ''}`}>
+              {/* Separates / Dress switch. The arrows only cycle through tops and bottoms, or only through dresses */}
+              <div className='mode-toggle'>
+                <Fieldset legend="Outfit Type">
+                  <div className='mode-toggle-box'>
+                  <RadioButton name="outfit-mode" checked={outfitMode === 'separates'} onChange={() => setOutfitMode('separates')}>Separates</RadioButton>
+                  <RadioButton name="outfit-mode" checked={outfitMode === 'dress'} onChange={() => setOutfitMode('dress')}>Dress</RadioButton>
+                  </div>
+                </Fieldset>
+              </div>
               <ClothingFrame
                 rowClassName="grid-top"
                 frameClassName="tops-frame"
-                imageSrc={`${API_URL}/wardrobe/${currentTops[currentTopIndex]}`}
-                alt="top"
+                imageSrc={currentTops[currentTopIndex] ? `${API_URL}/wardrobe/${currentTops[currentTopIndex]}` : undefined}
+                alt="Top"
                 isLocked={isTopLocked}
                 onToggleLock={toggleTopLock}
                 prevDisabled={disableTopPrevButton}
@@ -642,8 +760,8 @@ export default function WardropeApp(props: WardrobeProps) {
               <ClothingFrame
                 rowClassName="grid-bottom"
                 frameClassName="bottoms-frame"
-                imageSrc={`${API_URL}/wardrobe/${currentBottoms[currentBottomIndex]}`}
-                alt="bottom"
+                imageSrc={currentBottoms[currentBottomIndex] ? `${API_URL}/wardrobe/${currentBottoms[currentBottomIndex]}` : undefined}
+                alt="Bottom"
                 isLocked={isBottomLocked}
                 onToggleLock={toggleBottomLock}
                 prevDisabled={disableBottomPrevButton}
@@ -654,8 +772,8 @@ export default function WardropeApp(props: WardrobeProps) {
               <ClothingFrame
                 rowClassName="grid-shoe"
                 frameClassName="shoes-frame"
-                imageSrc={`${API_URL}/wardrobe/${currentShoes[currentShoeIndex]}`}
-                alt="shoe"
+                imageSrc={currentShoes[currentShoeIndex] ? `${API_URL}/wardrobe/${currentShoes[currentShoeIndex]}` : undefined}
+                alt="Shoes"
                 isLocked={isShoeLocked}
                 onToggleLock={toggleShoeLock}
                 prevDisabled={disableShoePrevButton}
@@ -663,6 +781,20 @@ export default function WardropeApp(props: WardrobeProps) {
                 onPrev={() => getPrevPhoto("shoe")}
                 onNext={() => getNextPhoto("shoe")}
               />
+              {/* One tall frame where the top and bottom were. No dress image means ClothingFrame shows the empty "Dress" slot instead */}
+              <ClothingFrame
+                rowClassName="grid-dress"
+                frameClassName="dress-frame"
+                imageSrc={currentDresses[currentDressIndex] ? `${API_URL}/wardrobe/${currentDresses[currentDressIndex]}` : undefined}
+                alt="Dress"
+                isLocked={isDressLocked}
+                onToggleLock={toggleDressLock}
+                prevDisabled={disableDressPrevButton}
+                nextDisabled={disableDressNextButton}
+                onPrev={() => getPrevPhoto("dress")}
+                onNext={() => getNextPhoto("dress")}
+              />
+              {/* Top, bottom, shoes, outerwear, bag and dress all show an empty slot with their name while loading or when there is no image */}
               {/* No outerwear image means ClothingFrame shows the empty "Outerwear" slot instead */}
               <ClothingFrame
                 rowClassName="grid-outerwear"
@@ -719,7 +851,6 @@ export default function WardropeApp(props: WardrobeProps) {
               )}
             </div>
           </Frame>
-
         </div>
       </Modal>
 
@@ -728,6 +859,8 @@ export default function WardropeApp(props: WardrobeProps) {
       {isEditClothesModalOpen && <EditClothesModal 
           onSave={saveClothingFilters}
           onClose={closeEditClothesModal}
+          outfitMode={outfitMode}
+          dressFileName={`${currentDresses[currentDressIndex]}`}
           outerwearFileName={`${currentOuterwear[currentOuterwearIndex]}`}
           topFileName={`${currentTops[currentTopIndex]}`}
           bottomFileName={`${currentBottoms[currentBottomIndex]}`}

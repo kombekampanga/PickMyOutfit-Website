@@ -18,6 +18,8 @@
 
 .edit-grid-top { grid-column: 2; grid-row: 1; }
 .edit-grid-bottom { grid-column: 2; grid-row: 2; }
+/* the dress takes the place of the top and bottom */
+.edit-grid-dress { grid-column: 2; grid-row: 1 / span 2; }
 .edit-grid-shoe { grid-column: 2; grid-row: 3; }
 .edit-grid-outerwear { grid-column: 1; grid-row: 1 / span 2; align-self: start; justify-self: end; }
 

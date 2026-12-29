@@ -1,7 +1,7 @@
 /* Styles for the ClothingFrame component (ClothingFrame.tsx) */
 
 /* Frame sizes */
-.tops-frame, .outerwear-frame, .bottoms-frame, .shoes-frame, .bags-frame {
+.tops-frame, .outerwear-frame, .bottoms-frame, .shoes-frame, .bags-frame, .dress-frame {
     display: flex;
     justify-content: center; /* Centers horizontally */
     align-items: center; /* Centers vertically */
@@ -74,6 +74,12 @@
     height: 34vh;
 }
 
+/* the dress is as tall as the top and bottom plus the 30px gap between them, so it fills the same space */
+.dress-frame {
+    width: 20vh;
+    height: calc(40vh + 30px);
+}
+
 /* empty slot shown when there is no clothing image */
 .empty-clothing-slot {
     width: 100%;
@@ -100,5 +106,10 @@
     .outerwear-frame {
         width: 28vw;
         height: 48vw;
+    }
+
+    .dress-frame {
+        width: 28vw;
+        height: calc(56vw + 30px);
     }
 }

@@ -1,6 +1,6 @@
 .outfit-frame{
     display: flex;
-    justify-content: center; /* Centers horizontally */
+    justify-content: safe center; /* centres, but starts from the top when the content is taller than the window so the top is never cut off */
     align-items: center; /* Centers vertically */
     flex-direction: column;
     gap: 30px;
@@ -124,10 +124,72 @@
     align-items: center;
 }
 
-.grid-top { grid-column: 2; grid-row: 1; }
-.grid-bottom { grid-column: 2; grid-row: 2; }
-.grid-shoe { grid-column: 2; grid-row: 3; }
+/* row 1 holds the Separates / Dress switch */
+.mode-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    /* width 0 + min-width 100% keeps the switch from widening the middle column on a phone (it is wider than a 28vw frame);
+       it just spills evenly to both sides instead */
+    width: 0;
+    min-width: 100%;
+    justify-content: center;
+    display: flex;
+    gap: 4px;
+    margin-bottom: -22px; /* pull the first frame closer than the normal row gap */
+}
+
+/* two radio buttons side by side, no box, so the picture shows through. The white glow keeps the words readable on it */
+.mode-toggle-box {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    flex: 0 0 auto;
+    text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+
+/* react95 radio labels are only as wide as the round icon (the text spills out of them), so give each one room for its words */
+.mode-toggle-box label {
+    min-width: 84px;
+}
+
+.grid-top { grid-column: 2; grid-row: 2; }
+.grid-bottom { grid-column: 2; grid-row: 3; }
+.grid-shoe { grid-column: 2; grid-row: 4; }
+
+/* the dress sits over the top and bottom (same two rows), which keep their space while they fade out */
+.grid-dress {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    opacity: 0;
+    visibility: hidden;
+    transform: scaleY(0.5);
+    transform-origin: top;
+    transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
+}
+
+.grid-top,
+.grid-bottom {
+    transition: opacity 0.2s, visibility 0s;
+}
+
+.mode-dress .grid-top,
+.mode-dress .grid-bottom {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+.mode-dress .grid-dress {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s, transform 0.2s, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grid-dress, .grid-top, .grid-bottom { transition: none !important; }
+}
 
 /* outerwear sits beside the top, bag at hip height beside the bottom */
-.grid-outerwear { grid-column: 1; grid-row: 1 / span 2; align-self: start; justify-self: end; }
-.grid-bag { grid-column: 3; grid-row: 1; justify-self: start; }
+.grid-outerwear { grid-column: 1; grid-row: 2 / span 2; align-self: start; justify-self: end; }
+.grid-bag { grid-column: 3; grid-row: 2; justify-self: start; }

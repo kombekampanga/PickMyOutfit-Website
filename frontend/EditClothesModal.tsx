@@ -11,7 +11,9 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 interface EditClothesModalProps {
     onSave: (oldFileName: string, newFileName: string) => void;
     onClose: () => void;
+    outfitMode: 'separates' | 'dress'; // which pieces the wardrobe is showing right now
     outerwearFileName: string;
+    dressFileName: string;
     topFileName: string;
     bottomFileName: string;
     shoeFileName: string;
@@ -38,12 +40,15 @@ export default function EditClothesModal(props: EditClothesModalProps) {
 
     const [selectedOuterwearWeatherFilters, setSelectedOuterwearWeatherFilters] = useState<string[]>([]);
     const [selectedOuterwearOccasionFilters, setSelectedOuterwearOccasionFilters] = useState<string[]>([]);
+    const [selectedDressWeatherFilters, setSelectedDressWeatherFilters] = useState<string[]>([]);
+    const [selectedDressOccasionFilters, setSelectedDressOccasionFilters] = useState<string[]>([]);
     const [selectedTopWeatherFilters, setSelectedTopWeatherFilters] = useState<string[]>([]);
     const [selectedTopOccasionFilters, setSelectedTopOccasionFilters] = useState<string[]>([]);
     const [selectedBottomWeatherFilters, setSelectedBottomWeatherFilters] = useState<string[]>([]);
     const [selectedBottomOccasionFilters, setSelectedBottomOccasionFilters] = useState<string[]>([]);
     const [selectedShoeWeatherFilters, setSelectedShoeWeatherFilters] = useState<string[]>([]);
     const [selectedShoeOccasionFilters, setSelectedShoeOccasionFilters] = useState<string[]>([]);
+    const [newDressFileName, setNewDressFileName] = useState<string>("")
     const [newOuterwearFileName, setNewOuterwearFileName] = useState<string>("")
     const [newTopFileName, setNewTopFileName] = useState<string>("")
     const [newBottomFileName, setNewBottomFileName] = useState<string>("")
@@ -67,12 +72,15 @@ export default function EditClothesModal(props: EditClothesModalProps) {
     useEffect(() => {
       const fetchFilters = async () => {
         const [outerwearWeatherFilters, outerwearOccasionFilters] = await getExistingFilters(props.outerwearFileName);
+        const [dressWeatherFilters, dressOccasionFilters] = await getExistingFilters(props.dressFileName);
         const [topWeatherFilters, topOccasionFilters] = await getExistingFilters(props.topFileName);
         const [bottomWeatherFilters, bottomOccasionFilters] = await getExistingFilters(props.bottomFileName);
         const [shoeWeatherFilters, shoeOccasionFilters] = await getExistingFilters(props.shoeFileName);
   
         setSelectedOuterwearWeatherFilters(outerwearWeatherFilters);
         setSelectedOuterwearOccasionFilters(outerwearOccasionFilters);
+        setSelectedDressWeatherFilters(dressWeatherFilters);
+        setSelectedDressOccasionFilters(dressOccasionFilters);
         setSelectedTopWeatherFilters(topWeatherFilters);
         setSelectedTopOccasionFilters(topOccasionFilters);
         setSelectedBottomWeatherFilters(bottomWeatherFilters);
@@ -82,7 +90,7 @@ export default function EditClothesModal(props: EditClothesModalProps) {
       };
   
       fetchFilters();
-    }, [props.outerwearFileName, props.topFileName, props.bottomFileName, props.shoeFileName]);
+    }, [props.outerwearFileName, props.dressFileName, props.topFileName, props.bottomFileName, props.shoeFileName]);
 
     const windowHeight = window.innerHeight;
     let windowSmall = true;
@@ -99,6 +107,14 @@ export default function EditClothesModal(props: EditClothesModalProps) {
 
     const handleOuterwearOccasionSelectionChange = (newSelection: string[]) => {
       setSelectedOuterwearOccasionFilters(newSelection);
+    };
+
+    const handleDressWeatherSelectionChange = (newSelection: string[]) => {
+      setSelectedDressWeatherFilters(newSelection);
+    };
+
+    const handleDressOccasionSelectionChange = (newSelection: string[]) => {
+      setSelectedDressOccasionFilters(newSelection);
     };
 
     const handleTopWeatherSelectionChange = (newSelection: string[]) => {
@@ -142,16 +158,19 @@ export default function EditClothesModal(props: EditClothesModalProps) {
 
   const getFileName = () => {
     const newOuterwearName = createNewFileName(props.outerwearFileName, [...selectedOuterwearWeatherFilters, ...selectedOuterwearOccasionFilters])
+    const newDressName = createNewFileName(props.dressFileName, [...selectedDressWeatherFilters, ...selectedDressOccasionFilters])
     const newTopName = createNewFileName(props.topFileName, [...selectedTopWeatherFilters, ...selectedTopOccasionFilters])
     const newBottomName = createNewFileName(props.bottomFileName, [...selectedBottomWeatherFilters, ...selectedBottomOccasionFilters])
     const newShoeName = createNewFileName(props.shoeFileName, [...selectedShoeWeatherFilters, ...selectedShoeOccasionFilters])
 
     setNewOuterwearFileName(newOuterwearName)
+    setNewDressFileName(newDressName)
     setNewTopFileName(newTopName)
     setNewBottomFileName(newBottomName)
     setNewShoeFileName(newShoeName)
 
     console.log("new names: outerwear - " + newOuterwearName)
+    console.log("new names: dress - " + newDressName)
     console.log("new names: top - " + newTopFileName)
     console.log("new names: bottom - " + newBottomFileName)
     console.log("new names: shoe - " + newShoeFileName)
@@ -160,9 +179,11 @@ export default function EditClothesModal(props: EditClothesModalProps) {
   const saveFilters = async () => {
 
     const currentOuterwearFileName = props.outerwearFileName;
+    const currentDressFileName = props.dressFileName;
     const currentTopFileName = props.topFileName;
     const currentBottomFileName = props.bottomFileName;
     const currentShoeFileName = props.shoeFileName;
+    const newDressFileName = createNewFileName(props.dressFileName, [...selectedDressWeatherFilters, ...selectedDressOccasionFilters])
     const newOuterwearFileName = createNewFileName(props.outerwearFileName, [...selectedOuterwearWeatherFilters, ...selectedOuterwearOccasionFilters])
     const newTopFileName = createNewFileName(props.topFileName, [...selectedTopWeatherFilters, ...selectedTopOccasionFilters])
     const newBottomFileName = createNewFileName(props.bottomFileName, [...selectedBottomWeatherFilters, ...selectedBottomOccasionFilters])
@@ -180,18 +201,21 @@ export default function EditClothesModal(props: EditClothesModalProps) {
           console.log(response.data); // File renamed successfully
         };
       
+        // only rename the pieces this window is showing: dress mode edits the dress, separates mode edits the top and bottom.
+        // Skip a piece when there is none to rename (the wardrobe passes the text "undefined")
+        const isDressMode = props.outfitMode === 'dress';
         const renameOperations = [
-          // skip outerwear when there is none to rename (the wardrobe passes the text "undefined")
           ...(currentOuterwearFileName !== "undefined" ? [renameFile(currentOuterwearFileName, newOuterwearFileName)] : []),
-          renameFile(currentTopFileName, newTopFileName),
-          renameFile(currentBottomFileName, newBottomFileName),
+          ...(isDressMode
+            ? (currentDressFileName !== "undefined" ? [renameFile(currentDressFileName, newDressFileName)] : [])
+            : [renameFile(currentTopFileName, newTopFileName), renameFile(currentBottomFileName, newBottomFileName)]),
           renameFile(currentShoeFileName, newShoeFileName),
         ];
       
         await Promise.all(renameOperations);
       
         alert("All files renamed successfully");
-        props.onSave(currentTopFileName, newTopFileName);
+        props.onSave(isDressMode ? currentDressFileName : currentTopFileName, isDressMode ? newDressFileName : newTopFileName);
         props.onClose();
       } catch (error) {
         alert(error.message);
@@ -246,6 +270,18 @@ export default function EditClothesModal(props: EditClothesModalProps) {
               <Frame h="100%" bgColor="white" boxShadow="$in" overflow="auto" className='outfit-frame'>
                 {/* same layout as the main wardrobe: outerwear on the left, top / bottom / shoes in a column beside it */}
                 <div className='edit-outfit-grid'>
+                  {props.outfitMode === 'dress' ? (
+                    <>
+                  <div className='clothing-element-frame edit-grid-dress'>
+                    <div className='dress-frame'>
+                      <Frame w="100%" h="100%" bgColor="$material" boxShadow="$out" padding="$4">
+                        <img className='clothing-image' src={`${API_URL}/wardrobe/${props.dressFileName}`} alt="dress" />
+                      </Frame>
+                    </div>
+                  </div>
+                    </>
+                  ) : (
+                    <>
                   <div className='clothing-element-frame edit-grid-top'>
                     <div className='tops-frame'>
                       <Frame w="100%" h="100%" bgColor="$material" boxShadow="$out" padding="$4">
@@ -260,6 +296,8 @@ export default function EditClothesModal(props: EditClothesModalProps) {
                       </Frame>
                     </div>
                   </div>
+                    </>
+                  )}
                   <div className='clothing-element-frame edit-grid-shoe'>
                     <div className='shoes-frame'>
                       <Frame w="100%" h="100%" bgColor="$material" boxShadow="$out" padding="$4">
@@ -301,6 +339,24 @@ export default function EditClothesModal(props: EditClothesModalProps) {
                       options={occasionFilterOptions}
                       currentSelections={selectedOuterwearOccasionFilters} />
                   </div>
+                  {props.outfitMode === 'dress' ? (
+                    <>
+                  <TitleBar width="75%" title="Select Filters for Dress"></TitleBar>
+                  <div className='options'>
+                    <FilterDropdown
+                      label="Select Weather Filters"
+                      onSelectionChange={handleDressWeatherSelectionChange}
+                      options={weatherFilterOptions}
+                      currentSelections={selectedDressWeatherFilters} />
+                    <FilterDropdown
+                      label="Select Occasion Filters"
+                      onSelectionChange={handleDressOccasionSelectionChange}
+                      options={occasionFilterOptions}
+                      currentSelections={selectedDressOccasionFilters} />
+                  </div>
+                    </>
+                  ) : (
+                    <>
                   <TitleBar width="75%" title="Select Filters for Top"></TitleBar>
                   <div className='options'>
                     <FilterDropdown
@@ -327,6 +383,8 @@ export default function EditClothesModal(props: EditClothesModalProps) {
                       options={occasionFilterOptions}
                       currentSelections={selectedBottomOccasionFilters} />
                   </div>
+                    </>
+                  )}
                   <TitleBar width="75%" title="Select Filters for Shoes"></TitleBar>
                   <div className='options'>
                     <FilterDropdown
