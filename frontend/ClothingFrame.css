@@ -74,10 +74,10 @@
     height: 34vh;
 }
 
-/* the dress is as tall as the top and bottom plus the 30px gap between them, so it fills the same space */
+/* the dress is as tall as the top and bottom plus the 10px gap between them, so it fills the same space */
 .dress-frame {
     width: 20vh;
-    height: calc(40vh + 30px);
+    height: calc(40vh + 10px);
 }
 
 /* empty slot shown when there is no clothing image */
@@ -110,6 +110,6 @@
 
     .dress-frame {
         width: 28vw;
-        height: calc(56vw + 30px);
+        height: calc(56vw + 10px);
     }
 }

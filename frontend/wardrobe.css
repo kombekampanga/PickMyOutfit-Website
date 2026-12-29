@@ -113,6 +113,12 @@
 
 /* Mobile styles */
 @media (max-width: 768px) {
+    /* the frames are closer together now, so pad the outfit area to keep the window the same height (extra space top and bottom) */
+    .wardrobe-window .outfit-frame {
+        padding: 20px 0;
+        box-sizing: border-box;
+    }
+
     /* Modal: fullscreen width, auto height, no dragging */
     .neodrag {
         position: fixed !important;
@@ -168,7 +174,7 @@
 .outfit-grid {
     display: grid;
     grid-template-columns: auto auto auto;
-    row-gap: 30px;
+    row-gap: 10px; /* same as the column gap, so the frames are evenly spaced both ways */
     column-gap: 10px;
     align-items: center;
 }
@@ -184,7 +190,7 @@
     justify-content: center;
     display: flex;
     gap: 4px;
-    margin-bottom: -22px; /* pull the first frame closer than the normal row gap */
+    margin-bottom: -2px; /* keeps the switch close to the first frame */
 }
 
 /* two radio buttons side by side, no box, so the picture shows through. The white glow keeps the words readable on it */

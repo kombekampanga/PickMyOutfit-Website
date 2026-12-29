@@ -11,7 +11,7 @@
 .edit-outfit-grid {
     display: grid;
     grid-template-columns: auto auto;
-    row-gap: 30px;
+    row-gap: 10px; /* same as the column gap, so the frames are evenly spaced both ways */
     column-gap: 10px;
     align-items: center;
 }
