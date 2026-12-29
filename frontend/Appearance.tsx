@@ -159,7 +159,10 @@ export default function Appearance(props: AppearanceProps) {
       width="460px"
       icon={<Winpopup3 variant="16x16_4" />}
       title="Appearance"
-      dragOptions={{ defaultPosition: { x: 140, y: 60 } }}
+      // legacyTranslate: false keeps the start position and the dragging on the same CSS property. Without it the
+      // drag library sets the start position with "translate" but drags with "transform", so the first drag counts
+      // the start position twice and the window jumps.
+      dragOptions={{ defaultPosition: { x: 140, y: 60 }, legacyTranslate: false }}
       titleBarOptions={[<TitleBar.Close key="close" onClick={props.onClose} />]}
       buttons={[{ value: 'Close', onClick: props.onClose }]}
       buttonsAlignment="flex-end"

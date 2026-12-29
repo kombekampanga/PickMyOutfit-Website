@@ -568,6 +568,7 @@ export default function WardropeApp(props: WardrobeProps) {
             y: isMobile ? 0 : screenH,
           },
           disabled: isMobile,
+          legacyTranslate: false, // fixes the jump on the first drag (see Appearance.tsx for the explanation)
         }}
         titleBarOptions={[
           <TitleBar.Help key="help" onClick={() => alert("Help!")} />,

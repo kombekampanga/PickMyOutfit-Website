@@ -202,6 +202,7 @@ export default function EditClothesModal(props: EditClothesModalProps) {
                 x: screenW,
                 y: screenH,
               },
+              legacyTranslate: false, // fixes the jump on the first drag (see Appearance.tsx for the explanation)
             }}
             titleBarOptions={[
               <TitleBar.Help key="help" onClick={() => alert("Update the filters saved on these clothes so they show up correctly when you filter your wardrobe!")} />,
