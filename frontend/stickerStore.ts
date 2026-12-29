@@ -38,6 +38,7 @@ export interface PlacedSticker {
   x: number;
   y: number;
   w?: number; // width, set when the sticker is resized by hand
+  r?: number; // extra rotation in degrees, set when the sticker is rotated by hand
 }
 
 // how wide a sticker is by default, as a fraction of the window width
@@ -105,6 +106,10 @@ export const moveSticker = (uid: string, x: number, y: number) => {
 
 export const resizeSticker = (uid: string, w: number) => {
   update(placed.map(s => (s.uid === uid ? { ...s, w } : s)));
+};
+
+export const rotateSticker = (uid: string, r: number) => {
+  update(placed.map(s => (s.uid === uid ? { ...s, r } : s)));
 };
 
 export const bringToFront = (uid: string) => {

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BASE_WIDTH, PlacedSticker, bringToFront, moveSticker, removeSticker, resizeSticker, starLook, starOptions, usePlacedStickers } from './stickerStore';
+import { BASE_WIDTH, PlacedSticker, bringToFront, moveSticker, removeSticker, resizeSticker, rotateSticker, starLook, starOptions, usePlacedStickers } from './stickerStore';
 import './StarStickers.css';
 
 const MIN_WIDTH = 30;
@@ -14,6 +14,7 @@ interface LayerSize {
 function StarSticker({ sticker, layerRef, layer, selected, onSelect }: { sticker: PlacedSticker; layerRef: React.RefObject<HTMLDivElement>; layer: LayerSize; selected: boolean; onSelect: () => void }) {
   const dragOffset = useRef<{ x: number; y: number } | null>(null);
   const resizeStart = useRef<{ clientX: number; width: number } | null>(null);
+  const rotateStart = useRef<{ angle: number; r: number } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const look = starLook[sticker.starId] ?? {};
   const [isDragging, setIsDragging] = useState(false);
@@ -72,11 +73,39 @@ function StarSticker({ sticker, layerRef, layer, selected, onSelect }: { sticker
     resizeStart.current = null;
   };
 
+  // the little round handle in the top corner: drag it around the sticker to turn it
+  const angleTo = (event: React.PointerEvent) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) {
+      return 0;
+    }
+    return Math.atan2(event.clientY - (rect.top + rect.height / 2), event.clientX - (rect.left + rect.width / 2)) * 180 / Math.PI;
+  };
+
+  const handleRotateDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    rotateStart.current = { angle: angleTo(event), r: sticker.r ?? 0 };
+    bringToFront(sticker.uid);
+    onSelect();
+  };
+
+  const handleRotateMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (!rotateStart.current) {
+      return;
+    }
+    rotateSticker(sticker.uid, rotateStart.current.r + angleTo(event) - rotateStart.current.angle);
+  };
+
+  const handleRotateUp = () => {
+    rotateStart.current = null;
+  };
+
   return (
     <div
       ref={ref}
       className={`star-sticker ${look.wobble ? 'star-sticker-wobble' : ''} ${isDragging ? 'star-sticker-dragging' : ''} ${selected ? 'star-sticker-selected' : ''}`}
-      style={{ left, top, width, [('--tilt' as string)]: `${look.rotate ?? 0}deg` }}
+      style={{ left, top, width, [('--tilt' as string)]: `${(look.rotate ?? 0) + (sticker.r ?? 0)}deg` }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -92,6 +121,21 @@ function StarSticker({ sticker, layerRef, layer, selected, onSelect }: { sticker
       >
         <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
           <path d="M0.5 0.5 L7.5 7.5 M7.5 0.5 L0.5 7.5" stroke="#000" strokeWidth="1.6" fill="none" />
+        </svg>
+      </button>
+      <button
+        className="star-sticker-rotate"
+        title="Drag to rotate (double-click to reset)"
+        aria-label="Rotate sticker"
+        onPointerDown={handleRotateDown}
+        onPointerMove={handleRotateMove}
+        onPointerUp={handleRotateUp}
+        onPointerCancel={handleRotateUp}
+        onDoubleClick={() => rotateSticker(sticker.uid, 0)}
+      >
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+          <path d="M8.5 5 A3.5 3.5 0 1 1 5 1.5" stroke="#000" strokeWidth="1.3" fill="none" />
+          <path d="M3.2 0 L6.2 1.5 L3.6 3.6 Z" fill="#000" />
         </svg>
       </button>
       <button
