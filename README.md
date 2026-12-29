@@ -1,5 +1,7 @@
 # PickMyOutfit-Website
 
+![Kombe's Wardrobe](docs/screenshot.webp)
+
 Online / web version of my Pick My Outfit app so I can access it anywhereeeeee
 
 Check it out here: https://pickmyoutfit-website-frontend.onrender.com/
