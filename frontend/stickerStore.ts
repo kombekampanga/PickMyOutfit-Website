@@ -29,21 +29,20 @@ export const starLook: Record<string, { rotate?: number; scale?: number; wobble?
   'star26.png': { scale: 1.4 },               // photo
 };
 
+// Positions and sizes are fractions of the wardrobe window (x and w of its width, y of its height).
+// That way the stickers travel with the window and scale with it, on a phone as well as on a big screen.
 export interface PlacedSticker {
   uid: string;
   starId: string;
   x: number;
   y: number;
+  w?: number; // width, set when the sticker is resized by hand
 }
 
-// Positions are measured from the top left corner of the wardrobe window, so the stickers travel with it
-const STORAGE_KEY = 'pickmyoutfit.windowStickers';
+// how wide a sticker is by default, as a fraction of the window width
+export const BASE_WIDTH = 0.1125;
 
-const getWindowSize = () => {
-  const dialog = document.querySelector('.wardrobe-window')?.closest('[role="dialog"]');
-  const rect = dialog?.getBoundingClientRect();
-  return { width: rect?.width ?? 800, height: rect?.height ?? 640 };
-};
+const STORAGE_KEY = 'pickmyoutfit.stickerLayout';
 
 const load = (): PlacedSticker[] => {
   try {
@@ -58,8 +57,8 @@ const load = (): PlacedSticker[] => {
   } catch {
     // a broken saved value just means starting fresh
   }
-  // first visit: the bobble head starts near the top right, out of the way of the wardrobe
-  return [{ uid: 'first-bobble-head', starId: BOBBLE_HEAD_ID, x: Math.max(0, Math.min(800, window.innerWidth) - 60), y: 60 }];
+  // first visit: the bobble head starts at the top right of the window
+  return [{ uid: 'first-bobble-head', starId: BOBBLE_HEAD_ID, x: 0.87, y: 0.09 }];
 };
 
 // The stickers that are on the page right now. The last one is on top.
@@ -81,18 +80,21 @@ export const usePlacedStickers = () => useSyncExternalStore(subscribe, () => pla
 
 // Drop a copy of the star near the middle of the wardrobe window
 export const addSticker = (starId: string) => {
-  const jitter = () => (Math.random() - 0.5) * 300;
-  const { width, height } = getWindowSize();
+  const jitter = () => (Math.random() - 0.5) * 0.35;
   update([...placed, {
     uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     starId,
-    x: Math.max(0, width / 2 - 45 + jitter()),
-    y: Math.max(0, height / 2 - 45 + jitter()),
+    x: 0.44 + jitter(),
+    y: 0.4 + jitter(),
   }]);
 };
 
 export const moveSticker = (uid: string, x: number, y: number) => {
   update(placed.map(s => (s.uid === uid ? { ...s, x, y } : s)));
+};
+
+export const resizeSticker = (uid: string, w: number) => {
+  update(placed.map(s => (s.uid === uid ? { ...s, w } : s)));
 };
 
 export const bringToFront = (uid: string) => {

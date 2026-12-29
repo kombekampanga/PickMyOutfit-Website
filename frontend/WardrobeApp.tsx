@@ -872,9 +872,9 @@ export default function WardropeApp(props: WardrobeProps) {
             </div>
           </Frame>
 
-          {/* stickers live inside the window so they move with it, and the Edit and Appearance windows open on top of them */}
-          <StarStickers />
         </div>
+        {/* stickers live inside the window so they move and scale with it, and the Edit and Appearance windows open on top of them */}
+        <StarStickers />
       </Modal>
 
       {isAppearanceOpen && <Appearance onClose={() => setIsAppearanceOpen(false)} />}

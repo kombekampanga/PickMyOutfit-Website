@@ -1,8 +1,15 @@
 /* Stickers (StarStickers.tsx): live inside the wardrobe window, drag to move, hover for an x */
-.star-sticker {
-    position: absolute; /* inside the wardrobe window */
+/* a transparent layer over the whole wardrobe window; the stickers are positioned inside it */
+.star-sticker-layer {
+    position: absolute;
+    inset: 0;
     z-index: 5;
-    width: calc(90px * var(--sticker-scale, 1));
+    pointer-events: none;
+}
+
+.star-sticker {
+    position: absolute;
+    pointer-events: auto;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -70,19 +77,34 @@
     box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
 }
 
-.star-sticker:hover .star-sticker-remove {
+/* bottom corner handle for resizing */
+.star-sticker-resize {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #c0c0c0;
+    border: none;
+    border-radius: 0;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+    cursor: nwse-resize;
+    touch-action: none;
+}
+
+.star-sticker:hover .star-sticker-remove,
+.star-sticker:hover .star-sticker-resize {
     display: flex;
 }
 
-/* phones have no hover, so always show the x */
+/* phones have no hover, so tapping a sticker selects it and shows its x and resize handle until you tap somewhere else */
 @media (hover: none) {
-    .star-sticker-remove {
+    .star-sticker-selected .star-sticker-remove,
+    .star-sticker-selected .star-sticker-resize {
         display: flex;
-    }
-}
-
-@media (max-width: 768px) {
-    .star-sticker {
-        width: calc(70px * var(--sticker-scale, 1));
     }
 }
