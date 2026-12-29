@@ -42,7 +42,7 @@ export default function WardropeApp(props: WardrobeProps) {
     const isMobile = viewport.width <= 768;
 
     const screenW = viewport.width * 0.06;
-    const screenH = -30;
+    const screenH = -25;
 
     const handleCloseWardrobe = () => {
       props.onClose();
