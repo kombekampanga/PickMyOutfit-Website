@@ -227,9 +227,9 @@ export default function EditClothesModal(props: EditClothesModalProps) {
                       <img className='clothing-image' src={`${API_URL}/wardrobe/${props.topFileName}`} alt="top" />
                     </Frame>
                   </div>
-                  {/* <div className='jackets-frame'>
+                  {/* <div className='outerwear-frame'>
           <Frame w="100%" h="100%" bgColor="$material" boxShadow="$out" padding="$4">
-              Jackets
+              Outerwear
           </Frame>
           
       </div> */}
@@ -320,7 +320,7 @@ export default function EditClothesModal(props: EditClothesModalProps) {
           </div>
           </Modal>
       
-      {showCloseConfirmation && <Alert className="bring-to-front" title="Closing Edit Modal" type={'warning'} message="Are you sure you want to close?" hasSound={false} 
+      {showCloseConfirmation && <Alert className="confirm-alert" title="Closing Edit Modal" type={'warning'} message="Are you sure you want to close?" hasSound={false} 
         buttons={[{
           value: 'OK',
           onClick: handleCloseAlert
@@ -330,7 +330,7 @@ export default function EditClothesModal(props: EditClothesModalProps) {
           onClick: () => toggleCloseConfirmation(false)
         }]} />}
 
-      { showSaveConfirmation && <Alert className="bring-to-front" title="Saving Filters" type={'warning'} message={"Are you sure you want to save?"} hasSound={false} 
+      { showSaveConfirmation && <Alert className="confirm-alert" title="Saving Filters" type={'warning'} message={"Are you sure you want to save?"} hasSound={false} 
         buttons={[{
           value: 'Save',
           onClick: saveFilters

@@ -30,7 +30,7 @@
     gap: 10px;
 }
 
-.tops-frame, .jackets-frame, .bottoms-frame, .shoes-frame {
+.tops-frame, .outerwear-frame, .bottoms-frame, .shoes-frame {
     display: flex;
     justify-content: center; /* Centers horizontally */
     align-items: center; /* Centers vertically */
@@ -79,14 +79,21 @@
     color: black;
 }
 
-.edit-clothes-view {
-    place-items: center;
-}
+/* Note: don't centre (place-items) here. The modal is position: fixed with no left, so it follows this
+   wrapper's alignment, and the wrapper is only as wide as the desktop icon column, which pushed the
+   modal off the left of the screen. */
 
 .hourglass {
     top: 45%;
     left: 45%;
     position: fixed;
+    z-index: 1000;
+}
+
+/* Confirmation alerts: only set the stacking order. Don't set position: relative here (as bring-to-front
+   does), because it overrides the alert's own position: fixed, puts it in the page flow and pushes the
+   desktop icons down. */
+.confirm-alert {
     z-index: 1000;
 }
 
