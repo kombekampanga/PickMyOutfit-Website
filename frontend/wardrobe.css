@@ -23,6 +23,15 @@
     flex-direction: row;
 }
 
+/* picture behind the outfit, chosen in the Appearance window (none = white). Scoped so the edit modal keeps white */
+.wardrobe-window .outfit-frame {
+    background-image: var(--wardrobe-background, none); /* chosen in the Appearance window */
+    background-size: cover; /* one big picture, not a repeating tile */
+    background-position: center bottom; /* anchored to the bottom so the Pinterest credit at the top of the picture is cropped off */
+    background-repeat: no-repeat;
+    background-attachment: local; /* scrolls with the content */
+}
+
 /* File/Edit menus must paint above the clothing frames (which are positioned, so they otherwise cover the menu) */
 .dropdown-menu {
     z-index: 10;

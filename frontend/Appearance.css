@@ -1,0 +1,112 @@
+/* Styles for the Appearance window (Appearance.tsx) */
+
+.appearance-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px 12px 4px;
+}
+
+.appearance-fieldset {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.appearance-dropdown {
+    width: 100%;
+}
+
+/* Little computer. All colours come from the current react95 theme so it changes with the theme dropdown. */
+.monitor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.monitor-body {
+    position: relative;
+    width: 250px;
+    height: 200px;
+    box-sizing: border-box;
+    padding: 14px 14px 22px;
+    background: var(--r95-color-material);
+    border: 3px solid;
+    border-color: var(--r95-color-borderLightest) var(--r95-color-borderDarkest) var(--r95-color-borderDarkest) var(--r95-color-borderLightest);
+    box-shadow: inset -2px -2px var(--r95-color-borderDark), inset 2px 2px var(--r95-color-borderLight);
+}
+
+.monitor-screen {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background-color: var(--r95-color-desktopBackground, #008080);
+    background-size: cover;
+    background-position: center;
+    border: 3px solid;
+    border-color: var(--r95-color-borderDarkest) var(--r95-color-borderLightest) var(--r95-color-borderLightest) var(--r95-color-borderDarkest);
+}
+
+.monitor-led {
+    position: absolute;
+    right: 18px;
+    bottom: 8px;
+    width: 12px;
+    height: 4px;
+    background: #00d800;
+    border: 1px solid var(--r95-color-borderDarkest);
+}
+
+.monitor-neck,
+.monitor-base {
+    background: var(--r95-color-material);
+    border: 2px solid;
+    border-color: var(--r95-color-borderLightest) var(--r95-color-borderDarkest) var(--r95-color-borderDarkest) var(--r95-color-borderLightest);
+    box-sizing: border-box;
+}
+
+.monitor-neck {
+    width: 120px;
+    height: 12px;
+}
+
+.monitor-base {
+    width: 190px;
+    height: 10px;
+}
+
+/* Tiny wardrobe window drawn on the computer's screen, showing the chosen wardrobe background */
+.monitor-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mini-window {
+    width: 62%;
+    height: 66%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background: var(--r95-color-material);
+    border: 2px solid;
+    border-color: var(--r95-color-borderLightest) var(--r95-color-borderDarkest) var(--r95-color-borderDarkest) var(--r95-color-borderLightest);
+}
+
+.mini-window-title {
+    flex: none;
+    padding: 0 3px;
+    font-size: 8px;
+    line-height: 11px;
+    color: var(--r95-color-headerText);
+    background: var(--r95-color-headerBackground);
+}
+
+.mini-window-body {
+    flex: 1;
+    min-height: 0;
+    margin: 2px;
+    background-color: #fff;
+    background-size: cover;
+    background-position: center bottom;
+    border: 1px solid var(--r95-color-borderDarkest);
+}

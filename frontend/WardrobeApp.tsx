@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import axios from "axios";
 import FilterDropdown from './FilterDropdown'
 import EditClothesModal from './EditClothesModal';
+import Appearance from './Appearance';
 import ClothingFrame from './ClothingFrame';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -17,6 +18,8 @@ interface WardrobeProps {
 export default function WardropeApp(props: WardrobeProps) {
     const [isEditClothesModalOpen, setIsEditClothesModalOpen] = useState<boolean>(false);
    
+    const [isAppearanceOpen, setIsAppearanceOpen] = useState<boolean>(false);
+
     const closeEditClothesModal = () => {
       setIsEditClothesModalOpen(false);
     }
@@ -599,6 +602,14 @@ export default function WardropeApp(props: WardrobeProps) {
               </List>
             ),
           },
+          {
+            name: "Appearance",
+            list: (
+              <List width="200px" className="dropdown-menu">
+                <List.Item key="appearance-item" onClick={() => setIsAppearanceOpen(true)}>Wallpaper and Theme</List.Item>
+              </List>
+            ),
+          },
         ]}
       >
         <div
@@ -710,6 +721,8 @@ export default function WardropeApp(props: WardrobeProps) {
 
         </div>
       </Modal>
+
+      {isAppearanceOpen && <Appearance onClose={() => setIsAppearanceOpen(false)} />}
 
       {isEditClothesModalOpen && <EditClothesModal 
           onSave={saveClothingFilters}
