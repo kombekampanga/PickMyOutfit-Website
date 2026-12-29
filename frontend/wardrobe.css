@@ -13,17 +13,19 @@
     gap: 10px;
 }
 
-.tops-frame, .jackets-frame, .bottoms-frame, .shoes-frame {
-    display: flex;
-    justify-content: center; /* Centers horizontally */
-    align-items: center; /* Centers vertically */
-    height: 20vh; 
-    width: 20vh;
+/* scoped so it beats (and doesn't change) the same class in EditClothesModal.css */
+.outfit-frame .clothing-element-frame {
+    gap: 1px; /* space between arrow buttons and the image frame */
 }
 
 .wardrobe-window {
     display: flex;
     flex-direction: row;
+}
+
+/* File/Edit menus must paint above the clothing frames (which are positioned, so they otherwise cover the menu) */
+.dropdown-menu {
+    z-index: 10;
 }
 
 .options-section {
@@ -49,14 +51,6 @@
 
 #occasion-button {
     background-color: lightyellow;
-}
-
-/* #88245c - colour of the banner*/ 
-
-.clothing-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures the image covers the area without distorting */
 }
 
 /* Mobile styles */
@@ -88,11 +82,6 @@
         width: 100% !important;
     }
 
-    .tops-frame, .jackets-frame, .bottoms-frame, .shoes-frame {
-        height: 30vw;
-        width: 30vw;
-    }
-
     .options-section {
         flex-direction: row;
         flex-wrap: wrap;
@@ -102,3 +91,20 @@
         justify-content: center;
     }
 }
+
+/* Outfit layout: outerwear on the left, top/bottom/shoes in the middle, bag on the right */
+.outfit-grid {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    row-gap: 30px;
+    column-gap: 10px;
+    align-items: center;
+}
+
+.grid-top { grid-column: 2; grid-row: 1; }
+.grid-bottom { grid-column: 2; grid-row: 2; }
+.grid-shoe { grid-column: 2; grid-row: 3; }
+
+/* outerwear sits beside the top, bag at hip height beside the bottom */
+.grid-outerwear { grid-column: 1; grid-row: 1 / span 2; align-self: start; justify-self: end; }
+.grid-bag { grid-column: 3; grid-row: 2; justify-self: start; }

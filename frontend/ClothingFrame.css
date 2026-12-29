@@ -1,0 +1,105 @@
+/* Styles for the ClothingFrame component (ClothingFrame.tsx) */
+
+/* Frame sizes */
+.tops-frame, .outerwear-frame, .bottoms-frame, .shoes-frame {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    height: 20vh;
+    width: 20vh;
+}
+
+/* #88245c - colour of the banner*/
+
+.clothing-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the area without distorting */
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .tops-frame, .outerwear-frame, .bottoms-frame, .shoes-frame {
+        height: 30vw;
+        width: 30vw;
+    }
+}
+
+/* Prev/next: invisible click zones over the left and right sides of the image,
+   showing only an arrow icon. The middle half of the image stays free for double-click to lock. */
+.clothing-card {
+    position: relative;
+}
+
+.arrow-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 25%;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.arrow-zone-left { left: 0; justify-content: flex-start; }
+.arrow-zone-right { right: 0; justify-content: flex-end; }
+
+.arrow-zone:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* no focus outline, otherwise the zone stays outlined after it is clicked */
+.arrow-zone:focus,
+.arrow-zone:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.arrow-zone:disabled {
+    cursor: default;
+}
+
+/* react95's arrow is black; a white halo keeps it visible on dark photos */
+.arrow-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff);
+}
+
+.arrow-zone:disabled .arrow-icon {
+    opacity: 0.3;
+}
+
+/* outerwear is taller than wide, the accessories are smaller than the main pieces */
+.outerwear-frame {
+    width: 20vh; /* same width as the top, bottom and shoes */
+    height: 34vh;
+}
+
+.bags-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 16vh;
+    height: 16vh;
+}
+
+/* empty slot shown when there is no clothing image */
+.empty-clothing-slot {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px dashed #88245c;
+    background: #fbeef5;
+    color: #88245c;
+    font-size: 12px;
+}
