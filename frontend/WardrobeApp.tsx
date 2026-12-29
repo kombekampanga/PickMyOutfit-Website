@@ -728,6 +728,7 @@ export default function WardropeApp(props: WardrobeProps) {
       {isEditClothesModalOpen && <EditClothesModal 
           onSave={saveClothingFilters}
           onClose={closeEditClothesModal}
+          outerwearFileName={`${currentOuterwear[currentOuterwearIndex]}`}
           topFileName={`${currentTops[currentTopIndex]}`}
           bottomFileName={`${currentBottoms[currentBottomIndex]}`}
           shoeFileName={`${currentShoes[currentShoeIndex]}`}

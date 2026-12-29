@@ -1,10 +1,25 @@
+/* "safe center" centres when it fits but starts from the top when the content is taller, so the top is never cut off */
 .outfit-frame{
     display: flex;
-    justify-content: center; /* Centers horizontally */
+    justify-content: safe center;
     align-items: center; /* Centers vertically */
     flex-direction: column;
     gap: 30px;
 }
+
+/* Same layout as the main wardrobe: outerwear in the left column, top / bottom / shoes in the next column */
+.edit-outfit-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    row-gap: 30px;
+    column-gap: 10px;
+    align-items: center;
+}
+
+.edit-grid-top { grid-column: 2; grid-row: 1; }
+.edit-grid-bottom { grid-column: 2; grid-row: 2; }
+.edit-grid-shoe { grid-column: 2; grid-row: 3; }
+.edit-grid-outerwear { grid-column: 1; grid-row: 1 / span 2; align-self: start; justify-self: end; }
 
 .scrollable-container {
     max-height: 96%; /* Adjust the height as needed */
@@ -20,6 +35,7 @@
     flex-direction: column;
     margin-top: 10px;
     gap: 10px;
+    justify-content: safe center;
 
 }
 .clothing-element-frame {
@@ -58,7 +74,7 @@
     justify-content: center; /* Centers horizontally */
     align-items: center; /* Centers vertically */
     flex-direction: column;
-    width: 60%;
+    width: 52%;
 }
 
 .buttons{
