@@ -37,6 +37,13 @@
     z-index: 10;
 }
 
+/* the side panel scrolls when the open sections are taller than the window */
+.options-panel {
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
 .options-section {
     display: flex;
     justify-content: center; /* Centers horizontally */
@@ -56,6 +63,48 @@
 
 #weather-button {
     background-color: lightblue;
+}
+
+#stickers-button {
+    background-color: #f7c6dc;
+}
+
+.stickers-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* the whole side panel scrolls, so the stars just flow */
+.stickers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 4px;
+    padding: 2px;
+}
+
+.sticker-choice {
+    aspect-ratio: 1;
+    padding: 2px;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.sticker-choice:hover {
+    border: 1px dotted #000;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.sticker-choice img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.sticker-clear {
+    height: 26px;
 }
 
 #occasion-button {

@@ -1,0 +1,88 @@
+/* Stickers (StarStickers.tsx): live inside the wardrobe window, drag to move, hover for an x */
+.star-sticker {
+    position: absolute; /* inside the wardrobe window */
+    z-index: 5;
+    width: calc(90px * var(--sticker-scale, 1));
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    filter: drop-shadow(2px 3px 3px rgba(0, 0, 0, 0.3));
+}
+
+.star-sticker:active {
+    cursor: grabbing;
+}
+
+.star-sticker img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    transform: rotate(var(--tilt, 0deg));
+}
+
+/* the bobble head: pivots from its neck, leans over a bit more on hover and wobbles while it is dragged */
+.star-sticker-wobble img {
+    transform-origin: 50% 100%;
+    transition: transform 0.15s;
+}
+
+.star-sticker-wobble:hover img {
+    transform: rotate(calc(var(--tilt) - 3deg));
+}
+
+.star-sticker-dragging.star-sticker-wobble img {
+    transform: scale(1.06) rotate(var(--tilt));
+    animation: bobble 0.5s ease-in-out infinite;
+}
+
+@keyframes bobble {
+    0%, 100% { transform: scale(1.06) rotate(calc(var(--tilt) - 5deg)); }
+    50% { transform: scale(1.06) rotate(calc(var(--tilt) + 5deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star-sticker-dragging.star-sticker-wobble img {
+        animation: none;
+    }
+}
+
+/* little 90s close button in the top corner, only while hovering */
+.star-sticker-remove {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #c0c0c0;
+    border-radius: 0;
+    border: none;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+    cursor: pointer;
+}
+
+.star-sticker-remove:active {
+    box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+}
+
+.star-sticker:hover .star-sticker-remove {
+    display: flex;
+}
+
+/* phones have no hover, so always show the x */
+@media (hover: none) {
+    .star-sticker-remove {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .star-sticker {
+        width: calc(70px * var(--sticker-scale, 1));
+    }
+}

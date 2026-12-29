@@ -8,6 +8,8 @@ import FilterDropdown from './FilterDropdown'
 import EditClothesModal from './EditClothesModal';
 import Appearance from './Appearance';
 import ClothingFrame from './ClothingFrame';
+import StarStickers from './StarStickers';
+import { addSticker, removeAllStickers, starOptions, usePlacedStickers } from './stickerStore';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
@@ -78,6 +80,8 @@ export default function WardropeApp(props: WardrobeProps) {
     const [weatherDropdownOpen, setWeatherDropdownOpen] = useState(false);
     const [selectedWeatherFilters, setSelectedWeatherFilters] = useState<string[]>(["Show All"]);
     const [occasionDropdownOpen, setOccasionDropdownOpen] = useState(false);
+    const [stickersOpen, setStickersOpen] = useState(false);
+    const placedStickers = usePlacedStickers();
     const [selectedOccasionFilters, setSelectedOccasionFilters] = useState<string[]>(["Show All"]);
     const [isTopLocked, setIsTopLocked] = useState<boolean>(false);
     const [isBottomLocked, setIsBottomLocked] = useState<boolean>(false);
@@ -827,6 +831,7 @@ export default function WardropeApp(props: WardrobeProps) {
           </Frame>
           {/*Frame for buttons*/}
           <Frame
+            className='options-panel'
             w="25%"
             h="100%"
             bgColor="$material"
@@ -849,8 +854,26 @@ export default function WardropeApp(props: WardrobeProps) {
                 options={occasionFilterOptions}
                 currentSelections={selectedOccasionFilters} />
               )}
+              <Button className='options-button' id='stickers-button' onClick={() => setStickersOpen(!stickersOpen)}>Stickers</Button>
+              {stickersOpen && (
+                <Fieldset legend="Select Stickers">
+                  <div className='stickers-picker'>
+                    <div className='stickers-grid'>
+                      {starOptions.map(star => (
+                        <button key={star.id} className='sticker-choice' title='Add this sticker' onClick={() => addSticker(star.id)}>
+                          <img src={star.url} alt='Star' draggable={false} />
+                        </button>
+                      ))}
+                    </div>
+                    <Button className='sticker-clear' disabled={placedStickers.length === 0} onClick={removeAllStickers}>Remove all</Button>
+                  </div>
+                </Fieldset>
+              )}
             </div>
           </Frame>
+
+          {/* stickers live inside the window so they move with it, and the Edit and Appearance windows open on top of them */}
+          <StarStickers />
         </div>
       </Modal>
 
