@@ -21,7 +21,7 @@ function StarSticker({ sticker, layerRef, layer, selected, onSelect }: { sticker
   // everything is a fraction of the window, so the sticker scales with it
   const width = Math.max(MIN_WIDTH, (sticker.w ?? BASE_WIDTH * (look.scale ?? 1)) * layer.width);
   const left = sticker.x * layer.width;
-  const top = sticker.y * layer.height;
+  const top = sticker.y * layer.width; // vertical position also uses the width, so it does not move when the window gets longer
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -33,7 +33,7 @@ function StarSticker({ sticker, layerRef, layer, selected, onSelect }: { sticker
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragOffset.current || layer.width === 0 || layer.height === 0) {
+    if (!dragOffset.current || layer.width === 0) {
       return;
     }
     const height = ref.current?.getBoundingClientRect().height ?? width;
@@ -43,7 +43,7 @@ function StarSticker({ sticker, layerRef, layer, selected, onSelect }: { sticker
     // keep it on screen
     const x = Math.min(Math.max(-layerLeft, event.clientX - layerLeft - dragOffset.current.x), Math.max(-layerLeft, window.innerWidth - layerLeft - width));
     const y = Math.min(Math.max(-layerTop, event.clientY - layerTop - dragOffset.current.y), Math.max(-layerTop, window.innerHeight - layerTop - height));
-    moveSticker(sticker.uid, x / layer.width, y / layer.height);
+    moveSticker(sticker.uid, x / layer.width, y / layer.width);
   };
 
   const handlePointerUp = () => {

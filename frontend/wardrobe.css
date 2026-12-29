@@ -120,10 +120,11 @@
         top: 15px !important;
         left: 0 !important;
         width: 100vw !important;
-        /* a bit taller than the content; dvh = height actually visible on a phone. max-height below caps it on short screens */
-        height: max(72vh, 560px) !important;
-        height: max(72dvh, 560px) !important;
-        max-height: calc(100vh - 60px) !important;
+        /* exactly as tall as its content: the outfit area keeps its size and opening Weather, Occasion or Stickers makes
+           the whole window taller. Once it reaches the bottom of the screen (max-height) the window scrolls. dvh = height actually visible on a phone */
+        height: auto !important;
+        max-height: calc(100vh - 47px) !important; /* 15px gap above, taskbar below */
+        max-height: calc(100dvh - 47px) !important;
         touch-action: auto !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch;
@@ -132,8 +133,8 @@
     /* Content area scrolls vertically, stacked layout */
     .wardrobe-window {
         flex-direction: column !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch;
+        height: auto !important; /* as tall as its content, so the window above grows with it */
+        overflow: visible !important;
         align-items: center;
     }
 
@@ -142,10 +143,9 @@
         width: 100% !important;
     }
 
-    /* outfit area takes the spare height but never shrinks below its content, so when the filter lists open
-       the whole window scrolls instead of squashing the outfit; the buttons keep their own height at the bottom */
+    /* the outfit area keeps the height of its content (it never stretches or shrinks) */
     .wardrobe-window > div:first-child {
-        flex: 1 0 auto !important;
+        flex: 0 0 auto !important;
         height: auto !important;
     }
 

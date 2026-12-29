@@ -29,8 +29,9 @@ export const starLook: Record<string, { rotate?: number; scale?: number; wobble?
   'star26.png': { scale: 1.4 },               // photo
 };
 
-// Positions and sizes are fractions of the wardrobe window (x and w of its width, y of its height).
-// That way the stickers travel with the window and scale with it, on a phone as well as on a big screen.
+// Positions and sizes are fractions of the wardrobe window WIDTH (x, y and w all use the width).
+// That way the stickers travel with the window and scale with it, and they stay put when the window
+// gets longer because a section such as Weather or Occasion was opened.
 export interface PlacedSticker {
   uid: string;
   starId: string;
@@ -42,10 +43,19 @@ export interface PlacedSticker {
 // how wide a sticker is by default, as a fraction of the window width
 export const BASE_WIDTH = 0.1125;
 
-const STORAGE_KEY = 'pickmyoutfit.stickerLayout';
+const STORAGE_KEY = 'pickmyoutfit.stickerLayout2';
+const OLD_STORAGE_KEY = 'pickmyoutfit.stickerLayout'; // y used to be a fraction of the window height
 
 const load = (): PlacedSticker[] => {
   try {
+    // bring over stickers saved the old way (the window is 640 tall for 800 wide on a computer)
+    const old = localStorage.getItem(OLD_STORAGE_KEY);
+    if (old !== null && localStorage.getItem(STORAGE_KEY) === null) {
+      const migrated = JSON.parse(old);
+      if (Array.isArray(migrated)) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated.map((s: PlacedSticker) => ({ ...s, y: s.y * 0.8 }))));
+      }
+    }
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw !== null) {
       const saved = JSON.parse(raw);
@@ -58,7 +68,7 @@ const load = (): PlacedSticker[] => {
     // a broken saved value just means starting fresh
   }
   // first visit: the bobble head starts at the top right of the window
-  return [{ uid: 'first-bobble-head', starId: BOBBLE_HEAD_ID, x: 0.87, y: 0.09 }];
+  return [{ uid: 'first-bobble-head', starId: BOBBLE_HEAD_ID, x: 0.87, y: 0.07 }];
 };
 
 // The stickers that are on the page right now. The last one is on top.
@@ -85,7 +95,7 @@ export const addSticker = (starId: string) => {
     uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     starId,
     x: 0.44 + jitter(),
-    y: 0.4 + jitter(),
+    y: 0.32 + jitter(),
   }]);
 };
 
