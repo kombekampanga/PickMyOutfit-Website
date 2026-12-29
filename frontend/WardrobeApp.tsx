@@ -559,7 +559,7 @@ export default function WardropeApp(props: WardrobeProps) {
         <Modal
         key={isMobile ? 'mobile' : 'desktop'} // remount when switching so the drag position and drag on/off reset
         width={isMobile ? "100vw" : "800px"}
-        height={isMobile ? "auto" : windowSmall ? "470px" : "600px"}
+        height={isMobile ? "auto" : windowSmall ? "470px" : "620px"}
         icon={<Star variant="16x16_4" />}
         title="Kombe's Wardrobe"
         dragOptions={{

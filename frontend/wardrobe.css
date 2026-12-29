@@ -130,4 +130,4 @@
 
 /* outerwear sits beside the top, bag at hip height beside the bottom */
 .grid-outerwear { grid-column: 1; grid-row: 1 / span 2; align-self: start; justify-self: end; }
-.grid-bag { grid-column: 3; grid-row: 2; justify-self: start; }
+.grid-bag { grid-column: 3; grid-row: 1; justify-self: start; }
